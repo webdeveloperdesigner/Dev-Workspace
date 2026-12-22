@@ -63,9 +63,9 @@ export default function SkillsPage() {
         </h2>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-          {TECH_STACK_ITEMS.map((item) => (
+          {TECH_STACK_ITEMS.map((item, idx) => (
             <div
-              key={item.name}
+              key={`${item.name}-${idx}`}
               className="flex items-center gap-3 p-3 rounded-2xl border border-border/70 bg-card/70 hover:border-border transition-all duration-200 shadow-2xs glass-card"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}

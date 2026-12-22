@@ -331,6 +331,16 @@ export default function HomePage() {
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
+
+        <div className="pt-2 flex justify-center">
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 rounded-xl border border-border bg-card/60 glass-card px-5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:border-border/100 hover:text-foreground group"
+          >
+            <span>{language === "hi" ? "सभी प्रोजेक्ट्स देखें" : "View All Projects"}</span>
+            <ChevronRight className="h-4 w-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-foreground" />
+          </Link>
+        </div>
       </section>
 
       {/* Certifications & Achievements Section */}
@@ -377,13 +387,13 @@ export default function HomePage() {
           ))}
         </div>
 
-        <div className="pt-2">
+        <div className="pt-2 flex justify-center">
           <Link
             href="/achievements"
-            className="text-xs text-muted-foreground hover:text-foreground transition-colors border border-border rounded-lg px-4 py-2 inline-flex items-center gap-1.5 group"
+            className="inline-flex items-center gap-2 rounded-xl border border-border bg-card/60 glass-card px-5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:border-border/100 hover:text-foreground group"
           >
             <span>{language === "hi" ? "सभी उपलब्धियां देखें" : "View All Achievements"}</span>
-            <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ChevronRight className="h-4 w-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-foreground" />
           </Link>
         </div>
       </section>

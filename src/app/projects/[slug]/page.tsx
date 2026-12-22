@@ -57,6 +57,24 @@ export default function ProjectDetailPage({ params }: ProjectDetailProps) {
           {project.title}
         </h1>
 
+        {(project.date || project.team || project.role) && (
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted-foreground">
+            {project.date && <span>{project.date}</span>}
+            {project.team && (
+              <>
+                <span>•</span>
+                <span>Team: {project.team}</span>
+              </>
+            )}
+            {project.role && (
+              <>
+                <span>•</span>
+                <span>Role: {project.role}</span>
+              </>
+            )}
+          </div>
+        )}
+
         <p className="text-sm text-muted-foreground leading-relaxed">
           {project.longDescription[language]}
         </p>
@@ -101,6 +119,44 @@ export default function ProjectDetailPage({ params }: ProjectDetailProps) {
           ))}
         </div>
       </div>
+
+      {/* Tools Used */}
+      {project.tools && project.tools.length > 0 && (
+        <div className="space-y-2">
+          <h3 className="text-xs font-semibold text-foreground uppercase tracking-wider">
+            Tools Used
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {project.tools.map((tool) => (
+              <span
+                key={tool}
+                className="text-xs font-mono px-3 py-1 rounded-lg bg-card text-muted-foreground border border-border/60"
+              >
+                {tool}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Highlights */}
+      {project.highlights && project.highlights.length > 0 && (
+        <div className="space-y-2">
+          <h3 className="text-xs font-semibold text-foreground uppercase tracking-wider">
+            Highlights
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {project.highlights.map((item) => (
+              <span
+                key={item}
+                className="text-xs font-medium px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Key Features */}
       <div className="space-y-3">

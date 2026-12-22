@@ -68,7 +68,6 @@ export function NavigationDock({ onOpenAiDrawer }: NavigationDockProps) {
     { href: "/skills", label: t.skills, icon: Wrench },
     { href: "/experience", label: t.experience, icon: Briefcase },
     { href: "/achievements", label: "Achievements", icon: BookOpen },
-    { href: "/changelog", label: "Changelog", icon: GitBranch },
     { href: "/blog", label: t.blog, icon: FileText },
     { href: "/contact", label: t.contact, icon: Mail },
   ];

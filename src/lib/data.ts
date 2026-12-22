@@ -19,6 +19,11 @@ export interface Experience {
 export interface Project {
   slug: string;
   title: string;
+  date?: string;
+  team?: string;
+  role?: string;
+  tools?: string[];
+  highlights?: string[];
   description: {
     en: string;
     hi: string;
@@ -155,7 +160,6 @@ export const PERSONAL_DATA = {
   location: "Varanasi, Uttar Pradesh, India",
   email: "vivekcsed22@gmail.com",
   secondaryEmail: "vivek.glacs22@gla.ac.in",
-  phone: "+91-8765728985",
   meeting: "https://cal.com/devxvivek/meeting",
   github: "https://github.com/webdeveloperdesigner",
   leetcode: "https://leetcode.com/u/Vivek_cs/",
@@ -165,7 +169,7 @@ export const PERSONAL_DATA = {
   twitter: "https://x.com",
   discord: "https://discord.com",
   kaggle: "https://kaggle.com",
-  resumeUrl: "#",
+  resumeUrl: "https://drive.google.com/file/d/1y5xjzLV35qio1HiLKH4ZadP3MnI--18v/view?usp=sharing",
 };
 
 export const EXPERIENCES: Experience[] = [
@@ -227,6 +231,11 @@ export const PROJECTS: Project[] = [
   {
     slug: "bodhai-learning-platform",
     title: "BodhAI | AI-Powered Learning Practice Platform",
+    date: "2025",
+    team: "Personal Project",
+    role: "Full Stack Developer & AI Engineer",
+    tools: ["VS Code", "Firebase", "GitHub", "Vercel"],
+    highlights: ["Adaptive MCQ Engine", "Integrated Code Editor", "Real-Time Progress Analytics"],
     description: {
       en: "AI-powered platform for MCQs, coding quizzes, and personalized learning insights built with React & Firebase.",
       hi: "MCQs, कोडिंग क्विज़ और व्यक्तिगत शिक्षण अंतर्दृष्टि के लिए AI-संचालित शिक्षण मंच।",
@@ -238,7 +247,7 @@ export const PROJECTS: Project[] = [
     tags: ["React", "Firebase", "Tailwind CSS", "AI Analytics", "JavaScript"],
     category: "Fullstack",
     featured: true,
-    githubUrl: "https://github.com",
+    githubUrl: "https://github.com/webdeveloperdesigner",
     demoUrl: "https://bodhai.example.com",
     image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
     features: {
@@ -273,6 +282,11 @@ export const PROJECTS: Project[] = [
   {
     slug: "ai-healthcare-chatbot",
     title: "AI Healthcare Chatbot",
+    date: "2024",
+    team: "Personal Project",
+    role: "AI & Frontend Developer",
+    tools: ["VS Code", "GitHub", "Tailwind CSS"],
+    highlights: ["Symptom Triage Flow", "Instant Patient Guidance", "Responsive Chat UI"],
     description: {
       en: "Responsive healthcare chatbot web application providing AI-powered medical assistance and health insights.",
       hi: "एआई-संचालित चिकित्सा सहायता और स्वास्थ्य अंतर्दृष्टि प्रदान करने वाला प्रतिक्रियाशील चैटबॉट।",
@@ -284,8 +298,7 @@ export const PROJECTS: Project[] = [
     tags: ["React JS", "JavaScript", "AI Integration", "Tailwind CSS"],
     category: "AI/ML",
     featured: true,
-    githubUrl: "https://github.com",
-    demoUrl: "https://healthcare-bot.example.com",
+    githubUrl: "https://github.com/webdeveloperdesigner",
     image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80",
     features: {
       en: [
@@ -312,6 +325,156 @@ export const PROJECTS: Project[] = [
       "cd healthcare-chatbot",
       "npm install",
       "npm start",
+    ],
+  },
+  {
+    slug: "veda-resume",
+    title: "VEDA Resume",
+    date: "June 2026",
+    team: "Personal Project",
+    role: "Full Stack & AI Developer",
+    tools: ["VS Code", "Vercel", "GitHub", "Gemini API"],
+    highlights: ["100% Client-Side PDF Parsing", "Zero Data Persistence", "Gemini Employability Report"],
+    description: {
+      en: "A cinematic career-intelligence platform that parses resume PDFs in the browser and feeds extracted text to Google Gemini to generate a structured employability report.",
+      hi: "एक करियर-इंटेलिजेंस प्लेटफ़ॉर्म जो ब्राउज़र में ही रिज्यूमे PDF को पार्स करके Google Gemini से विस्तृत एम्प्लॉयबिलिटी रिपोर्ट तैयार करता है।",
+    },
+    longDescription: {
+      en: "VEDA Resume is a serverless, privacy-first career-intelligence platform. It parses resume PDFs entirely in the browser with zero data persistence and uses Google Gemini to generate structured employability insights.",
+      hi: "VEDA Resume एक सर्वरलेस और प्राइवेसी-फर्स्ट करियर-इंटेलिजेंस प्लेटफ़ॉर्म है जो बिना डेटा सेव किए ब्राउज़र में PDF पार्स करता है।",
+    },
+    tags: ["React", "TypeScript", "Vite", "Gemini API", "Framer Motion", "PDF Parser"],
+    category: "AI/ML",
+    featured: true,
+    githubUrl: "https://github.com/webdeveloperdesigner/veda-resume",
+    demoUrl: "https://veda-resume.vercel.app",
+    image: "",
+    features: {
+      en: [
+        "100% browser-based PDF parsing with zero data persistence",
+        "Structured employability report powered by Google Gemini",
+        "Cinematic UI with Framer Motion animations",
+        "Instant ATS & skill-gap breakdown with actionable recommendations",
+        "Privacy-first serverless architecture with no backend file storage",
+      ],
+      hi: [
+        "बिना डेटा सेव किए ब्राउज़र-आधारित PDF पार्सिंग",
+        "Google Gemini द्वारा संचालित एम्प्लॉयबिलिटी रिपोर्ट",
+        "Framer Motion के साथ आधुनिक एनिमेटेड UI",
+      ],
+    },
+    challenges: {
+      en: "Extracting clean, structured text from diverse PDF layouts entirely client-side.",
+      hi: "क्लाइंट-साइड पर विभिन्न PDF लेआउट से सटीक टेक्स्ट निकालना।",
+    },
+    solution: {
+      en: "Built a custom browser PDF parser pipeline paired with structured Gemini prompts.",
+      hi: "कस्टम ब्राउज़र PDF पार्सर और संरचित Gemini प्रॉम्प्ट्स का उपयोग किया।",
+    },
+    installationSteps: [
+      "git clone https://github.com/webdeveloperdesigner/veda-resume.git",
+      "cd veda-resume",
+      "npm install",
+      "npm run dev",
+    ],
+  },
+  {
+    slug: "veda-agent",
+    title: "Veda-Agent",
+    date: "September 2026",
+    team: "Personal Project",
+    role: "AI Engineer & Full Stack Developer",
+    tools: ["VS Code", "Vercel", "GitHub"],
+    highlights: ["Multi-Agent Orchestration", "Automated Blog Drafting", "Serverless Deployment"],
+    description: {
+      en: "Autonomous multi-agent content orchestration system for high-performance blog drafting and research, powered by OpenAI Veda architecture.",
+      hi: "उच्च-प्रदर्शन ब्लॉग ड्राफ्टिंग और रिसर्च के लिए स्वायत्त मल्टी-एजेंट कंटेंट ऑर्केस्ट्रेशन सिस्टम।",
+    },
+    longDescription: {
+      en: "Veda-Agent is an autonomous multi-agent content orchestration system designed for automated research, structured outlining, and high-performance blog drafting.",
+      hi: "Veda-Agent स्वचालित रिसर्च और उच्च-प्रदर्शन ब्लॉग ड्राफ्टिंग के लिए डिज़ाइन किया गया एक मल्टी-एजेंट सिस्टम है।",
+    },
+    tags: ["JavaScript", "Multi-Agent AI", "OpenAI", "Content Orchestration", "Vercel"],
+    category: "AI/ML",
+    featured: true,
+    githubUrl: "https://github.com/webdeveloperdesigner/Veda-Agent",
+    demoUrl: "https://vedaagentblog.vercel.app/",
+    image: "",
+    features: {
+      en: [
+        "Autonomous multi-agent research and drafting pipeline",
+        "Structured content orchestration workflow",
+        "Deployed for fast serverless execution",
+        "Automated topic outlining, fact synthesis, and tone refinement",
+        "Clean, responsive web interface for real-time blog generation",
+      ],
+      hi: [
+        "स्वायत्त मल्टी-एजेंट रिसर्च और ड्राफ्टिंग पाइपलाइन",
+        "संरचित कंटेंट ऑर्केस्ट्रेशन वर्कफ़्लो",
+        "तेज़ सर्वरलेस परिनियोजन",
+      ],
+    },
+    challenges: {
+      en: "Coordinating multiple agent steps reliably for coherent long-form output.",
+      hi: "सुसंगत लॉन्ग-फॉर्म आउटपुट के लिए कई एजेंट चरणों का समन्वय करना।",
+    },
+    solution: {
+      en: "Implemented a staged orchestration pipeline with clear handoffs between research and writing agents.",
+      hi: "रिसर्च और लेखन एजेंटों के बीच स्पष्ट हैंडऑफ़ के साथ चरणबद्ध पाइपलाइन लागू की।",
+    },
+    installationSteps: [
+      "git clone https://github.com/webdeveloperdesigner/Veda-Agent.git",
+      "cd Veda-Agent",
+      "npm install",
+      "npm run dev",
+    ],
+  },
+  {
+    slug: "card-portfolio",
+    title: "Card Portfolio",
+    date: "December 2026",
+    team: "Personal Project",
+    role: "Frontend Developer",
+    tools: ["VS Code", "GitHub"],
+    highlights: ["Modular Card Layout", "Responsive CSS Grid", "Minimalist Dark Aesthetic"],
+    description: {
+      en: "A minimalist, card-based developer portfolio layout crafted with modern CSS and responsive grid architecture.",
+      hi: "आधुनिक CSS और रिस्पॉन्सिव ग्रिड आर्किटेक्चर के साथ बनाया गया एक मिनिमलिस्ट कार्ड-आधारित डेवलपर पोर्टफोलियो।",
+    },
+    longDescription: {
+      en: "Card Portfolio is a clean, minimalist developer portfolio template focused on modular card layouts, crisp typography, and responsive CSS Grid design.",
+      hi: "Card Portfolio मॉड्यूलर कार्ड लेआउट और रिस्पॉन्सिव CSS ग्रिड डिज़ाइन पर केंद्रित एक स्वच्छ डेवलपर पोर्टफोलियो है।",
+    },
+    tags: ["CSS3", "HTML5", "Responsive Design", "UI/UX"],
+    category: "Frontend",
+    featured: false,
+    githubUrl: "https://github.com/webdeveloperdesigner/card-portfolio",
+    image: "",
+    features: {
+      en: [
+        "Modular card-based layout",
+        "Responsive CSS Grid architecture",
+        "Clean, minimalist dark-mode aesthetic",
+        "Zero-dependency lightweight HTML5 & CSS3 implementation",
+        "Fast load times with mobile-first breakpoints",
+      ],
+      hi: [
+        "मॉड्यूलर कार्ड-आधारित लेआउट",
+        "रिस्पॉन्सिव CSS ग्रिड आर्किटेक्चर",
+        "मिनिमलिस्ट डार्क-मोड डिज़ाइन",
+      ],
+    },
+    challenges: {
+      en: "Maintaining balanced card proportions across mobile, tablet, and desktop viewports.",
+      hi: "मोबाइल, टैबलेट और डेस्कटॉप पर संतुलित कार्ड अनुपात बनाए रखना।",
+    },
+    solution: {
+      en: "Used modern CSS Grid and Flexbox alignment with consistent spacing tokens.",
+      hi: "सुसंगत स्पेसिंग टोकन के साथ आधुनिक CSS ग्रिड और फ्लेक्सबॉक्स का उपयोग किया।",
+    },
+    installationSteps: [
+      "git clone https://github.com/webdeveloperdesigner/card-portfolio.git",
+      "cd card-portfolio",
     ],
   },
 ];
@@ -410,25 +573,25 @@ export interface SoftSkillItem {
 }
 
 export const TECH_STACK_ITEMS: TechSkill[] = [
-  { name: "TypeScript", icon: "https://cdn.simpleicons.org/typescript" },
-  { name: "JavaScript", icon: "https://cdn.simpleicons.org/javascript" },
   { name: "HTML5", icon: "https://cdn.simpleicons.org/html5" },
-  { name: "CSS3", icon: "https://cdn.simpleicons.org/css3" },
-  { name: "React", icon: "https://cdn.simpleicons.org/react" },
-  { name: "Next.js", icon: "https://cdn.simpleicons.org/nextdotjs" },
-  { name: "Tailwind CSS", icon: "https://cdn.simpleicons.org/tailwindcss" },
+  { name: "CSS3", icon: "https://cdn.simpleicons.org/css" },
+  { name: "JavaScript", icon: "https://cdn.simpleicons.org/javascript" },
   { name: "Bootstrap", icon: "https://cdn.simpleicons.org/bootstrap" },
-  { name: "Python", icon: "https://cdn.simpleicons.org/python" },
-  { name: "C", icon: "https://cdn.simpleicons.org/c" },
-  { name: "Solidity", icon: "https://cdn.simpleicons.org/solidity" },
-  { name: "Ethereum", icon: "https://cdn.simpleicons.org/ethereum" },
-  { name: "Web3.js", icon: "https://cdn.simpleicons.org/web3dotjs" },
+  { name: "TypeScript", icon: "https://cdn.simpleicons.org/typescript" },
+  { name: "React", icon: "https://cdn.simpleicons.org/react" },
+  { name: "Tailwind CSS", icon: "https://cdn.simpleicons.org/tailwindcss" },
+  { name: "Next.js", icon: "https://cdn.simpleicons.org/nextdotjs" },
   { name: "Node.js", icon: "https://cdn.simpleicons.org/nodedotjs" },
-  { name: "FastAPI", icon: "https://cdn.simpleicons.org/fastapi" },
+  { name: "Python", icon: "https://cdn.simpleicons.org/python" },
   { name: "Flask", icon: "https://cdn.simpleicons.org/flask" },
-  { name: "PostgreSQL", icon: "https://cdn.simpleicons.org/postgresql" },
+  { name: "FastAPI", icon: "https://cdn.simpleicons.org/fastapi" },
   { name: "MongoDB", icon: "https://cdn.simpleicons.org/mongodb" },
+  { name: "PostgreSQL", icon: "https://cdn.simpleicons.org/postgresql" },
   { name: "Firebase", icon: "https://cdn.simpleicons.org/firebase" },
+  { name: "Ethereum", icon: "https://cdn.simpleicons.org/ethereum" },
+  { name: "Solidity", icon: "https://cdn.simpleicons.org/solidity" },
+  { name: "Web3.js", icon: "https://cdn.simpleicons.org/web3dotjs" },
+  { name: "C", icon: "https://cdn.simpleicons.org/c" },
   { name: "OpenCV", icon: "https://cdn.simpleicons.org/opencv" },
 ];
 
@@ -442,7 +605,7 @@ export const TOOLS_ITEMS: TechSkill[] = [
   { name: "Jupyter", icon: "https://cdn.simpleicons.org/jupyter" },
   { name: "Google Colab", icon: "https://cdn.simpleicons.org/googlecolab" },
   { name: "Figma", icon: "https://cdn.simpleicons.org/figma" },
-  { name: "Canva", icon: "https://cdn.simpleicons.org/canva" },
+  { name: "Canva", icon: "https://cdn.simpleicons.org/canvas" },
   { name: "WordPress", icon: "https://cdn.simpleicons.org/wordpress" },
 ];
 
@@ -463,7 +626,7 @@ export const HARD_SKILLS_DATA: HardSkillCategory[] = [
       },
       {
         name: "Full Stack Development",
-        level: "EXPERT",
+        level: "INTERMEDIATE",
         description: {
           en: "Engineering scalable web architectures from pixel-perfect frontends to robust databases.",
           hi: "फ्रंटएंड से लेकर डेटाबेस तक स्केलेबल वेब आर्किटेक्चर का निर्माण करना।",
@@ -471,7 +634,7 @@ export const HARD_SKILLS_DATA: HardSkillCategory[] = [
       },
       {
         name: "System Analysis",
-        level: "ADVANCED",
+        level: "INTERMEDIATE",
         description: {
           en: "Translating complex stakeholder requirements into efficient and scalable technical blueprints.",
           hi: "जटिल आवश्यकताओं को कुशल तकनीकी ब्लूप्रिंट में अनुवाद करना।",
@@ -487,7 +650,7 @@ export const HARD_SKILLS_DATA: HardSkillCategory[] = [
       },
       {
         name: "Software Design",
-        level: "ADVANCED",
+        level: "INTERMEDIATE",
         description: {
           en: "Applying architectural patterns and principles to build maintainable and modular systems.",
           hi: "रखरखाव योग्य और मॉड्यूलर सिस्टम बनाने के लिए वास्तुकला पैटर्न लागू करना।",
@@ -495,7 +658,7 @@ export const HARD_SKILLS_DATA: HardSkillCategory[] = [
       },
       {
         name: "Requirement Specifications",
-        level: "ADVANCED",
+        level: "INTERMEDIATE",
         description: {
           en: "Defining clear, precise, and actionable technical documentation for engineering teams.",
           hi: "इंजीनियरिंग टीमों के लिए स्पष्ट और सटीक तकनीकी दस्तावेज परिभाषित करना।",
@@ -527,7 +690,7 @@ export const HARD_SKILLS_DATA: HardSkillCategory[] = [
       },
       {
         name: "Data Science",
-        level: "EXPERT",
+        level: "BEGINNER",
         description: {
           en: "Advanced statistical analysis and predictive modeling to extract actionable insights from big data.",
           hi: "बिग डेटा से कार्रवाई योग्य जानकारी निकालने के लिए उन्नत सांख्यिकीय विश्लेषण।",
@@ -535,7 +698,7 @@ export const HARD_SKILLS_DATA: HardSkillCategory[] = [
       },
       {
         name: "Deep Learning (CV/NLP)",
-        level: "ADVANCED",
+        level: "BEGINNER",
         description: {
           en: "Architecting deep neural networks for complex computer vision and natural language tasks.",
           hi: "कंप्यूटर विजन और प्राकृतिक भाषा कार्यों के लिए न्यूरल नेटवर्क का निर्माण।",
@@ -551,7 +714,7 @@ export const HARD_SKILLS_DATA: HardSkillCategory[] = [
       },
       {
         name: "Machine Learning Ops",
-        level: "ADVANCED",
+        level: "BEGINNER",
         description: {
           en: "Implementing robust pipelines for model training, deployment, and performance monitoring.",
           hi: "मॉडल प्रशिक्षण, परिनियोजन और निगरानी के लिए पाइपलाइनों का कार्यान्वयन।",
@@ -567,7 +730,7 @@ export const HARD_SKILLS_DATA: HardSkillCategory[] = [
     skills: [
       {
         name: "DevOps",
-        level: "ADVANCED",
+        level: "BEGINNER",
         description: {
           en: "Streamlining development workflows, CI/CD automation, and cloud infrastructure management.",
           hi: "विकास वर्कफ़्लो, CI/CD स्वचालन और क्लाउड इंफ्रास्ट्रक्चर प्रबंधन को सुव्यवस्थित करना।",
@@ -579,6 +742,54 @@ export const HARD_SKILLS_DATA: HardSkillCategory[] = [
         description: {
           en: "Deploying and managing web applications on cloud platforms like Vercel, Firebase, and Linux servers.",
           hi: "Vercel, Firebase और Linux सर्वर जैसे क्लाउड प्लेटफ़ॉर्म पर वेब एप्लिकेशन को तैनात और प्रबंधित करना।",
+        },
+      },
+    ],
+  },
+  {
+    category: {
+      en: "BLOCKCHAIN DEVELOPMENT",
+      hi: "ब्लॉकचेन डेवलपमेंट",
+    },
+    skills: [
+      {
+        name: "Blockchain Fundamentals",
+        level: "INTERMEDIATE",
+        description: {
+          en: "Understanding distributed ledgers, consensus mechanisms, cryptography, and decentralized architectures.",
+          hi: "वितरित लेज़र, कंसेंसस मैकेनिज्म, क्रिप्टोग्राफी और विकेंद्रीकृत आर्किटेक्चर की समझ।",
+        },
+      },
+      {
+        name: "Ethereum",
+        level: "BEGINNER",
+        description: {
+          en: "Building and interacting with decentralized applications on the Ethereum network.",
+          hi: "एथेरियम नेटवर्क पर विकेंद्रीकृत अनुप्रयोगों का निर्माण और इंटरैक्शन।",
+        },
+      },
+      {
+        name: "Solidity",
+        level: "BEGINNER",
+        description: {
+          en: "Writing smart contracts and decentralized logic using Solidity.",
+          hi: "Solidity का उपयोग करके स्मार्ट कॉन्ट्रैक्ट्स और विकेंद्रीकृत लॉजिक लिखना।",
+        },
+      },
+      {
+        name: "Smart Contract Development",
+        level: "BEGINNER",
+        description: {
+          en: "Designing, testing, and deploying secure smart contracts for Web3 applications.",
+          hi: "Web3 अनुप्रयोगों के लिए सुरक्षित स्मार्ट कॉन्ट्रैक्ट्स का डिज़ाइन, परीक्षण और परिनियोजन।",
+        },
+      },
+      {
+        name: "Web3 Integration",
+        level: "BEGINNER",
+        description: {
+          en: "Connecting frontend applications to blockchain wallets and smart contracts.",
+          hi: "फ्रंटएंड अनुप्रयोगों को ब्लॉकचेन वॉलेट्स और स्मार्ट कॉन्ट्रैक्ट्स से जोड़ना।",
         },
       },
     ],
@@ -694,7 +905,7 @@ export const SKILL_GROUPS: SkillCategoryGroup[] = [
       hi: "टेक स्टैक",
     },
     type: "icon",
-    items: TECH_STACK_ITEMS.slice(0, 10),
+    items: TECH_STACK_ITEMS,
   },
   {
     title: {

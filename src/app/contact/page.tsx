@@ -43,13 +43,6 @@ export default function ContactPage() {
       color: "text-amber-500 bg-amber-500/10 border-amber-500/20",
     },
     {
-      name: "Phone",
-      handle: "+91-8765728985",
-      icon: Globe,
-      href: "tel:+918765728985",
-      color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20",
-    },
-    {
       name: "Schedule Meeting",
       handle: "cal.com/devxvivek/meeting",
       icon: ExternalLink,

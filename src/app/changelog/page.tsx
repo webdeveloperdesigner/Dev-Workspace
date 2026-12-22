@@ -55,6 +55,21 @@ interface ChangelogEntry {
 
 const CHANGELOG_DATA: ChangelogEntry[] = [
   {
+    id: "v2.0.2",
+    version: "2.0.2",
+    date: { en: "Dec 21, 2026", hi: "21 दिसंबर 2026" },
+    title: {
+      en: "What's New Toast & Bento Grid, Project Cards Redesign & New Projects",
+      hi: "नया टोस्ट और बेंटो ग्रिड, प्रोजेक्ट कार्ड रीडिज़ाइन और नए प्रोजेक्ट्स",
+    },
+    badge: { en: "Latest Patch", hi: "नवीनतम पैच" },
+    description: {
+      en: "Redesigned What's New into a Top-Right Toast + Expandable Bento Grid, updated Project Cards with clean dark typography and detail pages, added VEDA Resume, Veda-Agent, and Card Portfolio, and refined Hard Skills & Tech Stack ordering.",
+      hi: "What's New को टॉप-राइट टोस्ट और बेंटो ग्रिड में बदला, प्रोजेक्ट कार्ड्स को रीडिज़ाइन किया, VEDA Resume, Veda-Agent और Card Portfolio जोड़े, और हार्ड स्किल्स व टेक स्टैक को अपडेट किया।",
+    },
+    author: { name: PERSONAL_DATA.name, role: "Full-Stack & Blockchain Developer" },
+  },
+  {
     id: "v2.0.1",
     version: "2.0.1",
     date: { en: "Nov 01, 2026", hi: "01 नवंबर 2026" },
@@ -475,8 +490,8 @@ export default function ChangelogPage() {
           </div>
           <p className="text-xs sm:text-sm text-muted-foreground font-mono">
             {isHindi
-              ? "संस्करण अपडेट: 0.1.0 – 2.0.1 | 2026"
-              : "Version updates: 0.1.0 – 2.0.1 | 2026"}
+              ? "संस्करण अपडेट: 0.1.0 – 2.0.2 | 2026"
+              : "Version updates: 0.1.0 – 2.0.2 | 2026"}
           </p>
         </div>
 

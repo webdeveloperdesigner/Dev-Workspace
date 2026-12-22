@@ -8,9 +8,7 @@ import {
   Bot,
   Layers,
   ShieldCheck,
-  ArrowUpRight,
-  CheckCircle2,
-  CalendarDays,
+  ArrowRight,
   Zap,
 } from "lucide-react";
 
@@ -21,318 +19,307 @@ interface UpdateItem {
   title: string;
   description: string;
   icon: React.ComponentType<{ size?: number; className?: string }>;
-  color: "emerald" | "blue" | "purple";
+  color: "emerald" | "blue" | "purple" | "orange";
   tag: string;
 }
 
 const updates: UpdateItem[] = [
   {
     id: 1,
-    date: "NOV 01, 2026",
-    category: "NEW FEATURE",
-    title: "Secure AI Session Storage",
+    date: "DEC 21, 2026",
+    category: "UI/UX",
+    title: "Project Cards & New Projects",
     description:
-      "Implemented tab-isolated secure sessionStorage with 30-min inactivity timeout, zero sensitive data storage, and smooth tab persistence.",
-    icon: ShieldCheck,
-    color: "emerald",
+      "Redesigned dark project cards with clean typography, full detail pages, and added VEDA Resume, Veda-Agent, and Card Portfolio.",
+    icon: Layers,
+    color: "orange",
     tag: "Featured",
   },
   {
     id: 2,
-    date: "NOV 01, 2026",
-    category: "AI ENGINE",
-    title: "Dual AI Runner Stability",
+    date: "DEC 21, 2026",
+    category: "NEW FEATURE",
+    title: "Toast & Bento Grid What's New",
     description:
-      "High-availability dual LLM pipeline with automated failover for sub-second responses and 100% uptime.",
-    icon: Bot,
-    color: "blue",
+      "Upgraded release notifications into a non-blocking top-right toast with an expandable Bento Grid.",
+    icon: Sparkles,
+    color: "emerald",
     tag: "Updated",
   },
   {
     id: 3,
-    date: "OCT 31, 2026",
-    category: "SECURITY",
-    title: "Enterprise Security & Performance",
+    date: "NOV 01, 2026",
+    category: "AI ENGINE",
+    title: "Dual AI Runner & Secure Storage",
     description:
-      "Enhanced security with HSTS, clickjacking prevention, API rate limiting, and optimized dark-mode rendering.",
-    icon: Layers,
-    color: "purple",
+      "Tab-isolated sessionStorage with 30-min timeout and high-availability dual LLM pipeline.",
+    icon: Bot,
+    color: "blue",
     tag: "Improved",
   },
 ];
 
 const colors = {
   emerald: {
-    icon: "text-emerald-400",
-    iconBg: "bg-emerald-400/10",
-    iconBorder: "border-emerald-400/20",
-    line: "bg-emerald-400/30",
-    dot: "bg-emerald-400",
-    badge: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20",
-    glow: "group-hover:shadow-emerald-500/5",
+    icon: "text-[#00D9A5]",
+    iconBg: "bg-[#00D9A5]/10",
+    iconBorder: "border-[#00D9A5]/25",
+    dot: "bg-[#00D9A5]",
+    badge: "text-[#00D9A5] bg-[#00D9A5]/10 border-[#00D9A5]/25",
+    hoverBorder: "hover:border-[#00D9A5]/45 hover:shadow-[0_0_24px_-6px_rgba(0,217,165,0.25)]",
   },
   blue: {
     icon: "text-blue-400",
     iconBg: "bg-blue-400/10",
-    iconBorder: "border-blue-400/20",
-    line: "bg-blue-400/30",
+    iconBorder: "border-blue-400/25",
     dot: "bg-blue-400",
-    badge: "text-blue-400 bg-blue-400/10 border-blue-400/20",
-    glow: "group-hover:shadow-blue-500/5",
+    badge: "text-blue-400 bg-blue-400/10 border-blue-400/25",
+    hoverBorder: "hover:border-blue-400/45 hover:shadow-[0_0_24px_-6px_rgba(96,165,250,0.25)]",
   },
   purple: {
     icon: "text-purple-400",
     iconBg: "bg-purple-400/10",
-    iconBorder: "border-purple-400/20",
-    line: "bg-purple-400/30",
+    iconBorder: "border-purple-400/25",
     dot: "bg-purple-400",
-    badge: "text-purple-400 bg-purple-400/10 border-purple-400/20",
-    glow: "group-hover:shadow-purple-500/5",
+    badge: "text-purple-400 bg-purple-400/10 border-purple-400/25",
+    hoverBorder: "hover:border-purple-400/45 hover:shadow-[0_0_24px_-6px_rgba(192,132,252,0.25)]",
+  },
+  orange: {
+    icon: "text-orange-400",
+    iconBg: "bg-orange-400/10",
+    iconBorder: "border-orange-400/25",
+    dot: "bg-orange-400",
+    badge: "text-orange-400 bg-orange-400/10 border-orange-400/25",
+    hoverBorder: "hover:border-orange-400/45 hover:shadow-[0_0_24px_-6px_rgba(251,146,60,0.25)]",
   },
 };
 
-function TimelineItem({
-  item,
-  index,
-  last,
-}: {
-  item: UpdateItem;
-  index: number;
-  last: boolean;
-}) {
-  const Icon = item.icon;
-  const theme = colors[item.color];
+type ViewState = "toast" | "bento" | "minimized";
 
-  return (
-    <div
-      className="group relative flex gap-4 sm:gap-5 animate-in fade-in duration-300"
-      style={{ animationDelay: `${index * 150}ms` }}
-    >
-      {/* Timeline */}
-      <div className="relative flex flex-col items-center">
-        <div
-          className={`z-10 flex h-11 w-11 shrink-0 items-center justify-center
-          rounded-xl border ${theme.iconBg} ${theme.iconBorder}
-          transition-all duration-300 group-hover:scale-110
-          group-hover:shadow-lg ${theme.glow}`}
-        >
-          <Icon size={20} className={theme.icon} />
-        </div>
+const TOAST_DURATION_MS = 6000;
 
-        {!last && (
-          <div className="my-2 w-px flex-1 bg-gradient-to-b from-white/20 to-white/5" />
-        )}
-      </div>
+export function WhatsNewPopup() {
+  const [viewState, setViewState] = useState<ViewState>("toast");
+  const [progress, setProgress] = useState(100);
+  const [isPaused, setIsPaused] = useState(false);
 
-      {/* Content */}
-      <div className={`mb-6 min-w-0 flex-1 ${last ? "mb-0" : ""}`}>
-        <div className="mb-2 flex flex-wrap items-center gap-2">
-          <span className="text-[10px] font-bold tracking-[0.18em] text-zinc-500">
-            {item.date}
-          </span>
-          <span
-            className={`rounded-full border px-2 py-0.5 text-[9px] font-bold tracking-wider ${theme.badge}`}
-          >
-            {item.category}
-          </span>
-        </div>
-
-        <div
-          className="rounded-2xl border border-white/[0.06] bg-white/[0.025]
-          p-4 transition-all duration-300
-          hover:border-white/[0.12] hover:bg-white/[0.045]
-          hover:-translate-y-0.5"
-        >
-          <div className="mb-2 flex items-start justify-between gap-3">
-            <h3 className="text-sm font-semibold text-zinc-100 sm:text-base">
-              {item.title}
-            </h3>
-
-            <ArrowUpRight
-              size={16}
-              className="shrink-0 text-zinc-600 transition-colors group-hover:text-emerald-400"
-            />
-          </div>
-
-          <p className="text-xs leading-6 text-zinc-400 sm:text-[13px]">
-            {item.description}
-          </p>
-
-          <div className="mt-3 flex items-center gap-2">
-            <span className={`h-1.5 w-1.5 rounded-full ${theme.dot}`} />
-            <span className="text-[10px] text-zinc-500">
-              {item.tag}
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function WhatsNewPopup({ onClose }: { onClose?: () => void } = {}) {
-  const [isOpen, setIsOpen] = useState(false);
-
+  // Auto-dismiss toast after 6 seconds with smooth countdown progress
   useEffect(() => {
-    const hasSeen = sessionStorage.getItem("whats_new_popup_custom_v3");
-    if (!hasSeen) {
-      const timer = setTimeout(() => setIsOpen(true), 250);
-      return () => clearTimeout(timer);
-    }
-  }, []);
+    if (viewState !== "toast") return;
 
-  const handleClose = React.useCallback(() => {
-    sessionStorage.setItem("whats_new_popup_custom_v3", "true");
-    setIsOpen(false);
-    onClose?.();
-  }, [onClose]);
+    const intervalMs = 50;
+    const step = (intervalMs / TOAST_DURATION_MS) * 100;
 
+    const timer = setInterval(() => {
+      if (isPaused) return;
+      setProgress((prev) => {
+        if (prev <= step) {
+          clearInterval(timer);
+          setViewState("minimized");
+          return 0;
+        }
+        return prev - step;
+      });
+    }, intervalMs);
+
+    return () => clearInterval(timer);
+  }, [viewState, isPaused]);
+
+  // Escape key to close Bento Grid or dismiss Toast
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") handleClose();
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && (viewState === "bento" || viewState === "toast")) {
+        setViewState("minimized");
+      }
     };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [viewState]);
 
-    document.addEventListener("keydown", handleKeyDown);
-    return () =>
-      document.removeEventListener("keydown", handleKeyDown);
-  }, [handleClose]);
+  const handleOpenBento = () => {
+    setViewState("bento");
+  };
 
-  if (!isOpen) return null;
+  const handleClose = (e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    setViewState("minimized");
+  };
 
   return (
-    <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center
-      bg-black/75 p-4 backdrop-blur-md animate-in fade-in duration-200"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) handleClose();
-      }}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="whats-new-title"
-        className="relative flex max-h-[90vh] w-full max-w-[540px]
-        flex-col overflow-hidden rounded-[24px]
-        border border-white/[0.09]
-        bg-[#111214] text-white shadow-[0_25px_100px_rgba(0,0,0,0.65)]
-        animate-in zoom-in-95 duration-150"
-      >
-        {/* Background glow */}
-        <div className="pointer-events-none absolute -right-32 -top-32
-          h-72 w-72 rounded-full bg-emerald-500/[0.08] blur-[100px]" />
-
-        {/* Header */}
-        <div className="relative flex items-center justify-between
-          border-b border-white/[0.07] px-5 py-5 sm:px-7">
-
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center
-              rounded-xl border border-emerald-400/30
-              bg-emerald-400/[0.08]">
-              <Sparkles size={21} className="text-emerald-400" />
-            </div>
-
-            <div>
-              <div className="flex items-center gap-2">
-                <h2
-                  id="whats-new-title"
-                  className="text-lg font-bold tracking-tight"
-                >
-                  What&apos;s New
-                </h2>
-
-                <span className="rounded-full border border-emerald-400/20
-                  bg-emerald-400/10 px-2 py-0.5 text-[10px]
-                  font-bold text-emerald-400">
-                  v2.0
-                </span>
+    <>
+      {/* 1. Top-Right Toast Notification */}
+      {viewState === "toast" && (
+        <div
+          role="status"
+          aria-live="polite"
+          aria-label="What's New release notification"
+          tabIndex={0}
+          onClick={handleOpenBento}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleOpenBento();
+            }
+          }}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          className="fixed top-4 right-4 z-50 w-[calc(100vw-2rem)] sm:w-[370px] md:w-[400px] cursor-pointer overflow-hidden rounded-2xl border border-[#00D9A5]/35 bg-[#090d12]/90 text-zinc-100 shadow-[0_12px_40px_-10px_rgba(0,217,165,0.28)] backdrop-blur-xl transition-all duration-300 hover:border-[#00D9A5]/60 hover:-translate-y-0.5 animate-in fade-in slide-in-from-top-3"
+        >
+          <div className="flex items-center justify-between gap-3 p-3.5 sm:p-4">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl border border-[#00D9A5]/30 bg-[#00D9A5]/15 text-[#00D9A5]">
+                <Sparkles size={18} />
               </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs sm:text-sm md:text-base font-bold tracking-tight text-white">
+                    What&apos;s New
+                  </span>
+                  <span className="rounded-md border border-[#00D9A5]/30 bg-[#00D9A5]/15 px-1.5 py-0.5 font-mono text-[10px] sm:text-[11px] font-bold text-[#00D9A5]">
+                    V2.0.2
+                  </span>
+                </div>
+                <p className="mt-0.5 text-[11px] sm:text-xs md:text-[13px] text-zinc-400 truncate">
+                  {updates.length} recent updates • Click to explore
+                </p>
+              </div>
+            </div>
 
-              <p className="mt-1 flex items-center gap-1.5
-                text-[11px] text-zinc-500">
-                <CalendarDays size={12} />
-                Recent portfolio highlights &amp; updates
-              </p>
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Dismiss notification"
+              className="shrink-0 rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <X size={15} />
+            </button>
+          </div>
+
+          {/* Subtle Countdown Progress Bar */}
+          <div className="h-[2px] w-full bg-white/10">
+            <div
+              className="h-full bg-[#00D9A5] transition-all duration-75 ease-linear"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* 2. Expandable Bento Grid Panel */}
+      {viewState === "bento" && (
+        <div
+          role="dialog"
+          aria-label="What's New release updates"
+          className="fixed top-4 right-4 z-50 flex max-h-[calc(100vh-2rem)] w-[calc(100vw-2rem)] sm:w-[540px] flex-col overflow-hidden rounded-2xl border border-[#00D9A5]/30 bg-[#090d12]/95 text-zinc-100 shadow-[0_24px_64px_-12px_rgba(0,0,0,0.85),0_0_32px_-8px_rgba(0,217,165,0.2)] backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-200"
+        >
+          {/* Header */}
+          <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3.5">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#00D9A5]/30 bg-[#00D9A5]/15 text-[#00D9A5]">
+                <Sparkles size={16} />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h2 className="text-sm sm:text-base font-bold tracking-tight text-white">
+                    What&apos;s New
+                  </h2>
+                  <span className="rounded-md border border-[#00D9A5]/30 bg-[#00D9A5]/15 px-1.5 py-0.5 font-mono text-[10px] sm:text-[11px] font-bold text-[#00D9A5]">
+                    V2.0.2
+                  </span>
+                </div>
+                <p className="text-[11px] sm:text-xs text-zinc-400">
+                  Latest portfolio &amp; AI engine releases
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Close What's New panel"
+              className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <X size={16} />
+            </button>
+          </div>
+
+          {/* Scrollable Bento Grid */}
+          <div className="overflow-y-auto p-4 no-scrollbar">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {updates.map((item, idx) => {
+                const Icon = item.icon;
+                const theme = colors[item.color];
+                const isFeatured = idx === 0;
+
+                return (
+                  <div
+                    key={item.id}
+                    className={`group flex flex-col justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] p-3.5 transition-all duration-300 hover:bg-white/[0.05] hover:-translate-y-0.5 ${theme.hoverBorder} ${
+                      isFeatured ? "sm:col-span-2" : ""
+                    }`}
+                  >
+                    <div>
+                      <div className="mb-2.5 flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <div
+                            className={`flex h-7 w-7 items-center justify-center rounded-lg border ${theme.iconBg} ${theme.iconBorder}`}
+                          >
+                            <Icon size={14} className={theme.icon} />
+                          </div>
+                          <span
+                            className={`rounded-full border px-2 py-0.5 text-[9px] font-bold tracking-wider ${theme.badge}`}
+                          >
+                            {item.category}
+                          </span>
+                        </div>
+                        <span className="font-mono text-[10px] text-zinc-500">
+                          {item.date}
+                        </span>
+                      </div>
+
+                      <h3 className="text-xs sm:text-sm md:text-[15px] font-semibold text-zinc-100">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-[11px] sm:text-xs md:text-[13px] leading-relaxed text-zinc-400">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-3 flex items-center justify-between border-t border-white/[0.06] pt-2">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-zinc-300">
+                        <span className={`h-1.5 w-1.5 rounded-full ${theme.dot}`} />
+                        {item.tag}
+                      </span>
+                      <Zap size={12} className={`${theme.icon} opacity-60 group-hover:opacity-100 transition-opacity`} />
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
-          <button
-            onClick={handleClose}
-            aria-label="Close modal"
-            className="rounded-lg p-2 text-zinc-500
-              transition hover:bg-white/10 hover:text-white cursor-pointer"
-          >
-            <X size={19} />
-          </button>
-        </div>
+          {/* Footer */}
+          <div className="flex items-center justify-between border-t border-white/[0.08] bg-white/[0.02] px-4 py-3">
+            <Link
+              href="/changelog"
+              onClick={handleClose}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00D9A5] transition-colors hover:text-[#34f5c5]"
+            >
+              <span>View Changelog</span>
+              <ArrowRight size={13} />
+            </Link>
 
-        {/* Latest release label */}
-        <div className="relative flex items-center justify-between
-          px-5 pt-5 sm:px-7">
-          <div className="flex items-center gap-2">
-            <Zap size={13} className="text-emerald-400" />
-            <span className="text-[10px] font-bold tracking-[0.2em]
-              text-emerald-400">
-              RELEASE TIMELINE
-            </span>
+            <button
+              type="button"
+              onClick={handleClose}
+              className="rounded-lg border border-[#00D9A5]/30 bg-[#00D9A5]/15 px-3.5 py-1.5 text-xs font-semibold text-[#00D9A5] transition-colors hover:bg-[#00D9A5]/25 hover:text-white"
+            >
+              Got it
+            </button>
           </div>
-
-          <span className="text-[10px] text-zinc-600">
-            03 UPDATES
-          </span>
         </div>
+      )}
 
-        {/* Timeline content */}
-        <div className="relative min-h-0 flex-1 overflow-y-auto
-          px-5 py-5 sm:px-7
-          [scrollbar-width:thin]
-          [scrollbar-color:#3f3f46_transparent]">
-
-          {updates.map((item, index) => (
-            <TimelineItem
-              key={item.id}
-              item={item}
-              index={index}
-              last={index === updates.length - 1}
-            />
-          ))}
-        </div>
-
-        {/* Footer */}
-        <div className="relative flex items-center justify-between
-          gap-3 border-t border-white/[0.07]
-          bg-white/[0.015] px-5 py-4 sm:px-7">
-
-          <Link
-            href="/changelog"
-            onClick={handleClose}
-            className="group inline-flex items-center gap-1.5
-              text-xs font-medium text-zinc-400
-              transition hover:text-emerald-400"
-          >
-            View changelog
-            <ArrowUpRight
-              size={14}
-              className="transition-transform group-hover:-translate-y-0.5
-              group-hover:translate-x-0.5"
-            />
-          </Link>
-
-          <button
-            onClick={handleClose}
-            className="inline-flex items-center gap-2 rounded-xl
-              bg-zinc-100 px-5 py-2.5 text-xs font-bold
-              text-zinc-950 transition-all
-              hover:bg-emerald-400 hover:shadow-lg
-              hover:shadow-emerald-500/20 active:scale-95 cursor-pointer"
-          >
-            <CheckCircle2 size={15} />
-            Got it
-          </button>
-        </div>
-      </div>
-    </div>
+    </>
   );
 }
-
-export default WhatsNewPopup;
